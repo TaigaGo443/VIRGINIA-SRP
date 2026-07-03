@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 𝑉𝑖𝑟𝑔𝑖𝑛𝑖𝑎 𝑆𝑡𝑎𝑡𝑒 𝑅𝑜𝑙𝑒𝑝𝑙𝑎𝑦  - STORY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Anuphan:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #644f00; 
+            --bg-gradient: radial-gradient(circle, #2b2a06 0%, #0d0d01 100%);
+            --card-bg: rgba(255, 255, 255, 0.03); 
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-sub: #99977b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background: var(--bg-color);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* แถบเมนูด้านบน */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            width: 100%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+          width: 32px; 
+          height: 32px; 
+          display: inline-block;
+          background-image: url('asdd_2.png'); 
+          background-size: cover;
+          background-position: center;
+          border-radius: 50%; 
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #bebea5;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--text-main);
+        }
+
+        /* ระบบ CSS DROPDOWN */
+        nav ul li.dropdown {
+            position: relative; 
+        }
+
+        nav ul li .dropdown-menu {
+            display: none;             
+            position: absolute;
+            top: 100%;                 
+            left: 50%;
+            transform: translateX(-50%); 
+            background-color: rgba(36, 33, 5, 0.98); 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            min-width: 170px;
+            padding: 8px 0;
+            margin-top: 12px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            flex-direction: column;    
+            gap: 0;
+        }
+
+        nav ul li .dropdown-menu.show {
+            display: flex; 
+            animation: fadeInMenu 0.15s ease-out;
+        }
+
+        nav ul li .dropdown-menu li {
+            width: 100%;
+            display: block;
+        }
+
+        nav ul li .dropdown-menu li a {
+            color: #99977b;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            white-space: nowrap;       
+            text-align: center;        
+            transition: all 0.2s ease;
+        }
+
+        nav ul li .dropdown-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translate(-50%, -5px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* ส่วนเนื้อหาหลัก (ปรับปรุงให้รองรับบทความเนื้อเรื่องยาวๆ) */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .story-badge {
+           width: 120px;          
+           height: 120px;         
+           background-image: url('asdd_2.png'); 
+           background-size: contain;      
+           background-repeat: no-repeat; 
+           background-position: center;   
+           display: flex;        
+           justify-content: center;
+           align-items: center;
+           margin-bottom: 25px; 
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin-bottom: 5px;
+            background: linear-gradient(180deg, #ffffff 60%, #c7c3a2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        /* กล่องแสดงเนื้อเรื่องหรูหราแบบกระจกเบลอ */
+        .story-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 45px 35px;
+            width: 100%;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            text-align: left; /* จัดเนื้อความเนื้อเรื่องให้อ่านง่ายทางซ้าย */
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .story-paragraph {
+            font-size: 1.05rem;
+            color: #f0eeda;
+            margin-bottom: 25px;
+            text-indent: 2em; /* ย่อหน้าวรรคแรก */
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .story-highlight {
+            font-family: 'Cinzel', serif;
+            color: #99977b;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 35px 0;
+            font-style: italic;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 15px 0;
+        }
+
+        /* -----------------------------------------------
+           🎨 UI เครื่องเล่นเพลงลอยตัวสุดพรีเมียม (Vinyl)
+        -------------------------------------------------- */
+        .music-controller {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, rgba(20, 16, 5, 0.85) 0%, rgba(5, 5, 2, 0.95) 100%);
+            border: 1px solid rgba(153, 151, 123, 0.25);
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255,255,255,0.1);
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .music-controller:hover {
+            border-color: rgba(153, 151, 123, 0.5);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+        }
+
+        .music-vinyl-wrapper {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #0d0d01 25%, #332a03 30%, #111 40%, #000 70%);
+            border: 2px solid rgba(153, 151, 123, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            animation: spinVinyl 3s linear infinite;
+            animation-play-state: paused;
+            transition: transform 0.3s ease;
+        }
+
+        .music-vinyl::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #644f00;
+            border-radius: 50%;
+            border: 1px solid #fff;
+        }
+
+        .music-controller.playing .music-vinyl {
+            animation-play-state: running;
+        }
+
+        .music-btn {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+
+        .music-vinyl-wrapper:hover .music-btn {
+            opacity: 1;
+        }
+
+        .music-text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .music-info {
+            font-size: 0.72rem;
+            font-family: 'Cinzel', serif;
+            color: #bebea5;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .music-status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ff4444;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff4444;
+            transition: all 0.3s ease;
+        }
+
+        .music-controller.playing .status-dot {
+            background-color: #00ff66;
+            box-shadow: 0 0 10px #00ff66;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 3px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-title { font-size: 2.5rem; }
+            .story-container { padding: 25px 20px; }
+            nav ul { gap: 15px; }
+            .music-controller { bottom: 20px; right: 20px; padding: 8px 16px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon"></div>
+            <span>𝑉𝑖𝑟𝑔𝑖𝑛𝑖𝑎 𝑆𝑡𝑎𝑡𝑒 𝑅𝑜𝑙𝑒𝑝𝑙𝑎𝑦</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">🏰 Home</a></li>
+                <li><a href="story.html" class="active">📜 Story Town</a></li>
+                
+                <li class="dropdown">
+                    <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleDropdown(event)">📕 Rules ▾</a>
+                    <ul class="dropdown-menu" id="rulesMenu">
+                        <li><a href="city-rules.html">📕 กฎเมือง</a></li>
+                        <li><a href="police-rules.html">📙 กฎตำรวจ</a></li>
+                        <li><a href="medic-rules.html">📘 กฎหมอ</a></li>
+                        <li><a href="bank-rules.html">🏛️ กฎภาษีธนาคาร</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="whitelist.html">📝 Whitelist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="story-badge"></div>
+        <h1 class="main-title">STORY TOWN</h1>
+        <p class="subtitle">ประวัติเมือง RedM West Virginia</p>
+
+        <!-- กล่องเนื้อเรื่องของเซิร์ฟเวอร์ (เวอร์ชันอัปเดตประวัติศาสตร์เข้มข้น 1868) -->
+        <div class="story-container">
+            
+            <h2 style="font-family: 'Cinzel', serif; color: #99977b; font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                📜 รอยแผลแห่งศัสตราวุธ (The Aftermath of Civil War)
+            </h2>
+            <p class="story-paragraph">
+                เมื่อสงครามกลางเมืองอเมริกา (Civil War 1861–1865) ระเบิดขึ้น ดินแดนแห่งนี้กลายเป็นสมรภูมิสายเลือด ประธานาธิบดี อับราฮัม ลินคอล์น ต้องเร่งผลักดันรัฐข้างเคียงอย่างเนวาดาให้กลายเป็นรัฐเร่งด่วนในฐานะ "Battle Born" เพื่อนำแร่เงินจาก Comstock Lode ไปพยุงค่าเงินและค้ำจุนกองทัพฝ่ายเหนือ ทว่าในสมรภูมิหลักอย่าง <b>เวอร์จิเนีย (Virginia)</b> กลับต้องเผชิญหน้ากับความพินาศย่อยยับอย่างที่สุด
+            </p>
+            <p class="story-paragraph">
+                กลยุทธ์ "Scorched Earth" หรือนโยบายเผาผลาญทุกสิ่งของนายพล Philip Sheridan ได้เปลี่ยนหุบเขา Shenandoah Valley อู่ข้าวอู่น้ำอันอุดมสมบูรณ์ให้กลายเป็นเถ้าถ่าน โรงนา ยุ้งฉาง พืชผล และปศุสัตว์ถูกทำลายจนหมดสิ้น ซ้ำร้ายไปกว่านั้น ในปี 1863 ดินแดนเวอร์จิเนียยังถูกหั่นครึ่งเมื่อพื้นที่ทางตะวันตกแยกตัวออกไปก่อตั้งเป็นรัฐ West Virginia และในช่วงท้ายสงคราม เมืองหลวงริชมอนด์ (Richmond) ก็ถูกเผาทำลายจนใจกลางเมืองเหลือเพียงซากปรักหักพัง ระบบสังคมและเศรษฐกิจที่พึ่งพาแรงงานทาสล่มสลายลงในพริบตา
+            </p>
+
+            <div class="story-highlight">
+                "เมื่อแผ่นดินถูกหั่นครึ่ง ผู้นำสูญสิ้น... แต่ขุมทรัพย์ใต้ผืนดินยังคงดึงดูดผู้คน"
+            </div>
+
+            <h2 style="font-family: 'Cinzel', serif; color: #99977b; font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                ⛰️ ยุคแห่งการเริ่มต้นจากศูนย์ และมนต์ขลังแห่งทองคำ
+            </h2>
+            <p class="story-paragraph">
+                หลังสิ้นเสียงปืนในปี ค.ศ. 1868 เมืองต่างๆ ตกอยู่ในสภาวะสูญญากาศ เจ้าเมืองและนายอำเภอส่วนใหญ่ที่ออกไปร่วมรบพ่ายแพ้และสูญเสียทรัพย์สินที่ดินจนหมดสิ้น หลายเมืองไร้ผู้ปกครองและข้าราชการ ทรัพยากรและอาหารขาดแคลนอย่างหนักจนผู้คนต้องดิ้นรนเอาชีวิตรอด ทว่าท่ามกลางความสิ้นหวัง <b>"แร่ทองคำ"</b> ที่ยังคงหลงเหลือและขุดพบในผืนดินเวอร์จิเนีย ได้กลายเป็นความหวังสุดท้ายในการฟื้นฟูเศรษฐกิจและใช้เป็นสิ่งแลกเปลี่ยนแทนเงินตรา
+            </p>
+            <p class="story-paragraph">
+                ฝุ่นควันจากโรงถลุงแร่ที่ Virginia City ดึงดูดผู้คนจากทุกมุมโลก ทั้งนักลงทุนผู้มั่งคั่ง วิศวกร ทหารผ่านศึกตกอับ และนักแสวงโชคที่เดินทางเข้ามาเพื่อสร้างเส้นทางแห่งความมั่งคั่งและโอกาสทางธุรกิจใหม่ แต่ในดินแดนที่ไร้กฎหมายและความมั่งคั่งเฟื่องฟูนี้ มันคือกองไฟที่ล่อลวงเหล่ากลุ่มโจรนอกกฎหมายและคาราวานปล้นสะดมเข้ามาเช่นกัน ความร่ำรวยที่นี่... จึงต้องแลกมาด้วยความตายอันน่าสยดสยอง
+            </p>
+
+            <div class="story-highlight">
+                "อิสรภาพที่ต้องแลกด้วยสายตาอันเคียดแค้น และคบเพลิงในความมืด"
+            </div>
+
+            <h2 style="font-family: 'Cinzel', serif; color: #99977b; font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                ✊ แสงสว่างและเงาทมิฬของคนผิวสี (Virginia 1868)
+            </h2>
+            <p class="story-paragraph">
+                ท่ามกลางกลิ่นอายสงครามที่ยังอบอวล ปี 1868 คือปีแห่งจุดเปลี่ยนของคนผิวสี หลังจากได้รับการประกาศอิสรภาพ บางส่วนที่ไม่มีที่ไปจำต้องทำงานในที่ดินผืนเดิมโดยแลกกับค่าจ้างอันน้อยนิด ขณะที่อีกหลายชีวิตเลือกออกเดินทางเข้าสู่เมืองใหญ่เพื่อตั้งหลักแหล่งใหม่ ชุมชนคนผิวสีเริ่มรวมตัวกันในโบสถ์แอฟริกันแบททิสต์ และริเริ่มก่อตั้งย่านธุรกิจของตนเองจนกลายเป็นแสงสว่างใหม่อย่าง "ย่านแจ็คสันวอร์ด" (Jackson Ward) ในเมืองริชมอนด์
+            </p>
+            <p class="story-paragraph">
+                ทว่า... ความหวังมักตามมาด้วยความสยดสยอง ในค่ำคืนที่เงียบสงัดตามแนวแม่น้ำเจมส์ แสงไฟวับแวมจากคบเพลิงของกลุ่มคนขาวที่โกรธแค้นต่อบทแก้ไขรัฐธรรมนูญฉบับที่ 14 ยังคงออกตามล่าเพื่อทำลายจิตวิญญาณของคนผิวสีที่กล้าลุกขึ้นมาแต่งตัวดีๆ หรือกล้าสบตาพวกเขาบนท้องถนนในลินช์เบิร์ก แม้การค้าทาสข้ามมหาสมุทรจะสิ้นสุดลง แต่ระบบ "เช่านักโทษ" (Convict Leasing) ได้ถือกำเนิดขึ้นมาแทนที่ รัฐบาลท้องถิ่นแอบทำข้อตกลงกับนายทุนโรงงาน ใช้สีผิวเป็นข้ออ้างยัดข้อหาเพื่อจองจำผู้บริสุทธิ์ไปเป็นแรงงานทาสในร่างใหม่
+            </p>
+            
+            <p class="story-paragraph" style="text-align: center; font-weight: 500; color: #fff; margin-top: 30px; letter-spacing: 1px;">
+                นี่คือปี ค.ศ. 1868 ณ รัฐเวอร์จิเนีย ดินแดนแห่งทองคำ ควันปืน อิสรภาพ และภยันตราย... คุณจะเลือกเป็นใครในประวัติศาสตร์หน้าบทนี้?
+            </p>
+        </div>
+    </main>
+
+    <div class="music-controller" id="musicWidget">
+        <div class="music-vinyl-wrapper">
+            <div class="music-vinyl"></div>
+            <button class="music-btn" id="play-pause-btn">▶</button>
+        </div>
+        <div class="music-text-area">
+            <span class="music-info" id="track-status" style="font-weight: 600; color: #fff; font-size: 0.75rem;">VIRGINIA SOUNDS</span>
+            <div class="music-status-row">
+                <div class="status-dot"></div>
+                <span class="music-info" id="sub-status" style="font-size: 0.65rem; color: #99977b;">Click anywhere to play</span>
+            </div>
+        </div>
+        <audio id="bg-music" loop>
+           <source src="town-theme.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <footer>
+        VAKENTHIA OFFICIAL ADMINISTRATIVE PANEL · 1820 ERA
+    </footer>
+
+    <script>
+        // 1. ฟังก์ชันคลิก เปิด-ปิด เมนู Dropdown ของ Rules
+        function toggleDropdown(event) {
+            event.stopPropagation(); 
+            var menu = document.getElementById("rulesMenu");
+            menu.classList.toggle("show");
+        }
+
+        // 2. ถ้าผู้ใช้กดคลิกที่พื้นที่อื่นๆ ภายนอกตัวเมนู ให้ทำการหุบเก็บอัตโนมัติ
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown-toggle')) {
+                var dropdowns = document.getElementsByClassName("dropdown-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        // 3. ระบบควบคุมเครื่องเล่นเพลงหรูหรา และ Autoplay เมื่อเปลี่ยนหน้ามา
+        const music = document.getElementById('bg-music');
+        const widget = document.getElementById('musicWidget');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const subStatus = document.getElementById('sub-status');
+
+        function setPlayingState() {
+            widget.classList.add('playing');
+            playPauseBtn.textContent = '⏸';
+            subStatus.textContent = 'BGM : บรรเลงอยู่';
+            subStatus.style.color = '#00ff66';
+        }
+
+        function setPausedState() {
+            widget.classList.remove('playing');
+            playPauseBtn.textContent = '▶';
+            subStatus.textContent = 'BGM : หยุดเล่น';
+            subStatus.style.color = '#ff4444';
+        }
+
+        function startAutoplay() {
+            if (music.paused) {
+                music.play().then(() => {
+                    setPlayingState();
+                    document.removeEventListener('click', startAutoplay);
+                }).catch(error => {
+                    console.log("เบราว์เซอร์บล็อกการเล่นเสียงชั่วคราว");
+                });
+            }
+        }
+        document.addEventListener('click', startAutoplay);
+
+        playPauseBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            if (music.paused) {
+                music.play();
+                setPlayingState();
+                document.removeEventListener('click', startAutoplay);
+            } else {
+                music.pause();
+                setPausedState();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virginia State Roleplay - City Rules</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Anuphan:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* สีพื้นหลังใช้โทนเดียวกับภาพภาพพื้นหลังที่คุณส่งมา */
+            --bg-color: #644f00; 
+            --bg-gradient: radial-gradient(circle, #232405 0%, #090a01 100%);
+            --card-bg: rgba(255, 255, 255, 0.03); 
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-sub: #99997b;
+            --accent-color: #c3c7a2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background: var(--bg-color);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* ปุ่มย้อนกลับหน้าหลัก */
+        .back-btn {
+            align-self: flex-start;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            width: 100%;
+        }
+
+        .back-btn a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .back-btn a:hover {
+            color: var(--text-main);
+        }
+
+        /* ส่วนหัวข้อหลัก */
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            background: linear-gradient(180deg, #ffffff 60%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .icon-large {
+            font-size: 3rem;
+        }
+
+        /* กล่องเนื้อหากฎระเบียบ */
+        .rules-wrapper {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        /* ระบบกล่องข้อความแบบพับ-กางได้ (Collapsible Section) */
+        details {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 15px 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        details[open] {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        summary {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #e2daf0;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* เพิ่มเครื่องหมายลูกศรขวา/ล่าง */
+        summary::after {
+            content: '▾';
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+            color: var(--text-main);
+        }
+
+        /* เนื้อหาด้านในกล่องกฎ */
+        .rules-content {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #d1c4e9;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .rules-content ul {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .highlight {
+            color: #ff5252;
+            font-weight: bold;
+        }
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 3px;
+            margin-top: auto;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-btn">
+        <a href="index.html">← กลับสู่หน้าหลัก</a>
+    </div>
+
+    <div class="header-section">
+        <div class="icon-large">📕</div>
+        <h1 class="page-title">CITY RULES</h1>
+    </div>
+
+    <div class="rules-wrapper">
+
+        <details open>
+            <summary>หมวดที่ 1 : กฎพื้นฐานของการอยู่ร่วมกัน</summary>
+            <div class="rules-content">
+                <ul>
+                    <li>1.1 ผู้เล่นต้องเคารพซึ่งกันและกัน ไม่ใช้ถ้อยคำหยาบคายรุนแรงในช่อง OOC (Out of Character)</li>
+                    <li>1.2 ห้ามใช้โปรแกรมโกง ข้อผิดพลาดของเกม (Bug) หรือการดัดแปลงไฟล์เพื่อเอาเปรียบผู้อื่นโดยเด็ดขาด <span class="highlight">(โทษแบนถาวร)</span></li>
+                    <li>1.3 การกระทำใดๆ ที่เข้าข่าย Toxic หรือทำลายบรรยากาศการโรลเพลย์ของเมือง จะได้รับการตักเตือนหรือลงโทษตามดุลยพินิจของทีมงาน</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>หมวดที่ 2 : กฎการ Roleplay สากล</summary>
+            <div class="rules-content">
+                <ul>
+                    <li>2.1 **Metagaming (MG):** ห้ามนำข้อมูลจากชีวิตจริงหรือข้อมูลนอกเกม (เช่น จากสตรีม หรือ Discord) มาใช้ในตัวละครภายในเกม</li>
+                    <li>2.2 **Powergaming (PG):** ห้ามกระทำการใดๆ ที่เกินจริง หรือสิ่งที่มนุษย์ปกติในยุค 1820 ไม่สามารถทำได้</li>
+                    <li>2.3 **Value of Life:** ตัวละครต้องรักตัวกลัวตาย และแสดงความยำเกรงต่อสถานการณ์ที่เสี่ยงต่อชีวิตเสมอ</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>หมวดที่ 3 : กฎเกี่ยวกับทรัพย์สินและการโจรกรรม</summary>
+            <div class="rules-content">
+                <ul>
+                    <li>3.1 การปล้นจี้ผู้เล่นอื่นจะต้องมีเหตุผลรองรับทางเนื้อเรื่อง และห้ามปล้นทรัพย์สินจนหมดตัว</li>
+                    <li>3.2 ห้ามทำการปล้นหรือก่อเหตุในพื้นที่ปลอดภัย (Safe Zone) ที่ระบบหรือกฎเมืองกำหนดไว้</li>
+                </ul>
+            </div>
+        </details>
+
+    </div>
+
+    <footer>
+        VIRGINIA STATE ROLEPLAY · ADMINVIRGINIA STATE ROLEPLAY
+    </footer>
+
+</body>
+</html>

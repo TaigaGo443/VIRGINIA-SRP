@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 𝑉𝑖𝑟𝑔𝑖𝑛𝑖𝑎 𝑆𝑡𝑎𝑡𝑒 𝑅𝑜𝑙𝑒𝑝𝑙𝑎𝑦  - RULES</title>
+    <!-- นำเข้าฟอนต์สไตล์โรมัน/ยุคเก่าที่หรูหรา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Anuphan:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #644f00; 
+            --bg-gradient: radial-gradient(circle, #2b2a06 0%, #0d0d01 100%);
+            --card-bg: rgba(255, 255, 255, 0.03); 
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-sub: #99977b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background: var(--bg-color);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* แถบเมนูด้านบน */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            width: 100%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+          width: 32px; 
+          height: 32px; 
+          display: inline-block;
+          background-image: url('asdd_2.png'); 
+          background-size: cover;
+          background-position: center;
+          border-radius: 50%; 
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #bebba5;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--text-main);
+        }
+
+        /* ระบบ CSS DROPDOWN */
+        nav ul li.dropdown {
+            position: relative; 
+        }
+
+        nav ul li .dropdown-menu {
+            display: none;             
+            position: absolute;
+            top: 100%;                 
+            left: 50%;
+            transform: translateX(-50%); 
+            background-color: rgba(34, 36, 5, 0.98); 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            min-width: 170px;
+            padding: 8px 0;
+            margin-top: 12px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            flex-direction: column;    
+            gap: 0;
+        }
+
+        nav ul li .dropdown-menu.show {
+            display: flex; 
+            animation: fadeInMenu 0.15s ease-out;
+        }
+
+        nav ul li .dropdown-menu li {
+            width: 100%;
+            display: block;
+        }
+
+        nav ul li .dropdown-menu li a {
+            color: #99967b;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            white-space: nowrap;       
+            text-align: center;        
+            transition: all 0.2s ease;
+        }
+
+        nav ul li .dropdown-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translate(-50%, -5px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* ส่วนเนื้อหาหลัก */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .rules-icon {
+           width: 180px;          
+           height: 180px;         
+           background-image: url('asdd_2.png'); 
+           background-size: contain;      
+           background-repeat: no-repeat; 
+           background-position: center;   
+           display: flex;        
+           justify-content: center;
+           align-items: center;
+           margin-bottom: 40px; 
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin-bottom: 5px;
+            background: linear-gradient(180deg, #ffffff 60%, #c7c6a2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* โครงสร้างปุ่มการ์ด 4 คอลัมน์ */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 35px 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: var(--card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+        }
+
+        .guild-icon {
+            font-size: 1.6rem;
+            color: #e5e9c4;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #f0f0da;
+        }
+
+        /* -----------------------------------------------
+           🎨 [UPGRADED UI] เครื่องเล่นเพลงลอยตัวสุดพรีเมียม
+        -------------------------------------------------- */
+        .music-controller {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, rgba(20, 16, 5, 0.85) 0%, rgba(5, 5, 2, 0.95) 100%);
+            border: 1px solid rgba(153, 151, 123, 0.25); /* ขอบทองเหลืองจางๆ */
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255,255,255,0.1);
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .music-controller:hover {
+            border-color: rgba(153, 151, 123, 0.5);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+        }
+
+        /* โมเดลแผ่นเสียงหมุน (Vinyl) */
+        .music-vinyl-wrapper {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #0d0d01 25%, #332a03 30%, #111 40%, #000 70%);
+            border: 2px solid rgba(153, 151, 123, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            animation: spinVinyl 3s linear infinite;
+            animation-play-state: paused; /* เริ่มต้นให้หยุดหมุน */
+            transition: transform 0.3s ease;
+        }
+
+        /* จุดกึ่งกลางแผ่นเสียง */
+        .music-vinyl::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: #644f00;
+            border-radius: 50%;
+            border: 1px solid #fff;
+        }
+
+        /* เมื่อเพลงเล่น ให้แผ่นเสียงหมุน */
+        .music-controller.playing .music-vinyl {
+            animation-play-state: running;
+        }
+
+        /* ปุ่มกดดีไซน์หรู */
+        .music-btn {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0; /* ซ่อนปุ่มไว้ จะแสดงเมื่อ Hover */
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+
+        .music-vinyl-wrapper:hover .music-btn {
+            opacity: 1; /* ชี้เมาส์แล้วปุ่ม Play/Pause จะลอยขึ้นมาซ้อนบนแผ่นเสียง */
+        }
+
+        /* กล่องข้อความและหลอดไฟสถานะ */
+        .music-text-area {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .music-info {
+            font-size: 0.72rem;
+            font-family: 'Cinzel', serif;
+            color: #b0a5be;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .music-status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ไฟ LED บอกสถานะ */
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ff4444; /* เริ่มต้นสีแดง (ปิด) */
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff4444;
+            transition: all 0.3s ease;
+        }
+
+        .music-controller.playing .status-dot {
+            background-color: #00ff66; /* เมื่อเล่นเปลี่ยนเป็นสีเขียว */
+            box-shadow: 0 0 10px #00ff66;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        /* ----------------------------------------------- */
+
+        /* ส่วนท้ายเว็บ */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 3px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-title { font-size: 3rem; }
+            .cards-container { grid-template-columns: repeat(2, 1fr); }
+            nav ul { gap: 15px; }
+            .music-controller { bottom: 20px; right: 20px; padding: 8px 16px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูด้านบน -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon"></div>
+            <span>𝑉𝑖𝑟𝑔𝑖𝑛𝑖 𝑆𝑡𝑎𝑡𝑒 𝑅𝑜𝑙𝑒𝑝𝑙𝑎𝑦</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">🏰 Home</a></li>
+                <li><a href="story.html">📜 Story Town</a></li>
+                
+                <li class="dropdown">
+                    <a href="javascript:void(0);" class="dropdown-toggle" onclick="toggleDropdown(event)">📕 Rules ▾</a>
+                    <ul class="dropdown-menu" id="rulesMenu">
+                        <li><a href="city-rules.html">📕 กฎเมือง</a></li>
+                        <li><a href="police-rules.html">📙 กฎตำรวจ</a></li>
+                        <li><a href="medic-rules.html">📘 กฎหมอ</a></li>
+                        <li><a href="bank-rules.html">🏛️ กฎภาษีธนาคาร</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="whitelist.html">📝 Whitelist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ส่วนเนื้อหาหลัก -->
+    <main>
+        <div class="rules-icon"></div>
+        <h1 class="main-title">RULES</h1>
+        <p class="subtitle">𝐾𝑖𝑛𝑔𝑑𝑜𝑚 𝑜𝑓 𝑉𝑖𝑟𝑔𝑖𝑛𝑖𝑎 𝑆𝑡𝑎𝑡𝑒 𝑅𝑜𝑙𝑒𝑝𝑙𝑎𝑦</p>
+
+        <!-- ปุ่มทางลัด 4 การ์ดหลัก -->
+        <div class="cards-container">
+            <a href="city-rules.html" class="card">
+                <div class="card-icon">📕</div>
+                <span class="card-title">กฎเมือง</span>
+            </a>
+
+            <a href="police-rules.html" class="card">
+                <div class="card-icon">📙</div>
+                <span class="card-title">กฎตำรวจ</span>
+            </a>
+
+            <a href="medic-rules.html" class="card">
+                <div class="card-icon">📘</div>
+                <span class="card-title">กฎหมอ</span>
+            </a>
+
+            <a href="bank-rules.html" class="card">
+                <div class="card-icon guild-icon">🏛️</div>
+                <span class="card-title">กฎภาษีธนาคาร</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- UI เครื่องเล่นเพลงลอยตัวดีไซน์ใหม่พรีเมียม (Vinyl Luxury Edition) -->
+    <div class="music-controller" id="musicWidget">
+        <div class="music-vinyl-wrapper">
+            <div class="music-vinyl"></div>
+            <button class="music-btn" id="play-pause-btn">▶</button>
+        </div>
+        <div class="music-text-area">
+            <span class="music-info" id="track-status" style="font-weight: 600; color: #fff; font-size: 0.75rem;">VIRGINIA SOUNDS</span>
+            <div class="music-status-row">
+                <div class="status-dot"></div>
+                <span class="music-info" id="sub-status" style="font-size: 0.65rem; color: #99977b;">Click anywhere to play</span>
+            </div>
+        </div>
+        <audio id="bg-music" loop>
+           <source src="town-theme.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- ส่วนท้ายหน้าเว็บ -->
+    <footer>
+        VAKENTHIA OFFICIAL ADMINISTRATIVE PANEL · 1820 ERA
+    </footer>
+
+    <!-- ระบบ JavaScript ทั้งหมด -->
+    <script>
+        // 1. ฟังก์ชันคลิก เปิด-ปิด เมนู Dropdown ของ Rules[cite: 2]
+        function toggleDropdown(event) {
+            event.stopPropagation(); 
+            var menu = document.getElementById("rulesMenu");
+            menu.classList.toggle("show");
+        }
+
+        // 2. ถ้าผู้ใช้กดคลิกที่พื้นที่อื่นๆ ภายนอกตัวเมนู ให้ทำการหุบเก็บอัตโนมัติ[cite: 2]
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown-toggle')) {
+                var dropdowns = document.getElementsByClassName("dropdown-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        // 3. ระบบควบคุมเครื่องเล่นเพลงหรูหรา และ Autoplay[cite: 2]
+        const music = document.getElementById('bg-music');
+        const widget = document.getElementById('musicWidget');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const subStatus = document.getElementById('sub-status');
+
+        // ฟังก์ชันเมื่อเพลงเริ่มเล่นจริง[cite: 2]
+        function setPlayingState() {
+            widget.classList.add('playing');
+            playPauseBtn.textContent = '⏸';
+            subStatus.textContent = 'BGM : บรรเลงอยู่';
+            subStatus.style.color = '#00ff66';
+        }
+
+        // ฟังก์ชันเมื่อเพลงหยุดเล่น[cite: 2]
+        function setPausedState() {
+            widget.classList.remove('playing');
+            playPauseBtn.textContent = '▶';
+            subStatus.textContent = 'BGM : หยุดเล่น';
+            subStatus.style.color = '#ff4444';
+        }
+
+        // ระบบ Autoplay เมื่อคลิกครั้งแรกตรงไหนก็ได้บนจอ[cite: 2]
+        function startAutoplay() {
+            if (music.paused) {
+                music.play().then(() => {
+                    setPlayingState();
+                    document.removeEventListener('click', startAutoplay);
+                }).catch(error => {
+                    console.log("รอความสัมพันธ์จากผู้ใช้เบราว์เซอร์");
+                });
+            }
+        }
+        document.addEventListener('click', startAutoplay);
+
+        // ระบบกดปุ่มควบคุมแบบแมนนวล[cite: 2]
+        playPauseBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // กันคำสั่งชนกันตัวเปิดออโต้[cite: 2]
+            if (music.paused) {
+                music.play();
+                setPlayingState();
+                document.removeEventListener('click', startAutoplay);
+            } else {
+                music.pause();
+                setPausedState();
+            }
+        });
+    </script>
+</body>
+</html>
